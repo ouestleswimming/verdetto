@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdetto - Simulatore di Processo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Simulatore giudiziario</p>
+        <h1>Verdetto</h1>
+      </div>
+
+      <div class="case-counter">
+        <span id="caseNumber">Caso #001</span>
+        <small id="caseType">Penale</small>
+      </div>
+    </header>
+
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <div class="seal">
+          <span>⚖</span>
+        </div>
+
+        <h2>Sei il giudice.</h2>
+        <p>
+          Leggi gli atti, valuta prove e testimonianze, scegli quali aspetti sono decisivi
+          ed emetti la tua sentenza. Alla fine scoprirai se hai ragionato come un vero giudice.
+        </p>
+
+        <div class="features">
+          <div>
+            <strong>3 casi demo</strong>
+            <span>furto, locazione, incidente</span>
+          </div>
+          <div>
+            <strong>Punteggio</strong>
+            <span>logica, prove, equilibrio</span>
+          </div>
+          <div>
+            <strong>Motivazione</strong>
+            <span>non basta scegliere: devi spiegare</span>
+          </div>
+        </div>
+
+        <button id="startBtn" class="primary-btn">Entra in aula</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <nav class="progress-tabs" aria-label="Fasi del processo">
+        <button class="tab active" data-step="0">Fatto</button>
+        <button class="tab" data-step="1">Accusa</button>
+        <button class="tab" data-step="2">Difesa</button>
+        <button class="tab" data-step="3">Prove</button>
+        <button class="tab" data-step="4">Testimoni</button>
+        <button class="tab" data-step="5">Sentenza</button>
+      </nav>
+
+      <section class="courtroom">
+        <div class="judge-panel">
+          <div class="judge-badge">Presidente della Corte</div>
+          <h2 id="caseTitle"></h2>
+          <p id="caseSubtitle"></p>
+        </div>
+
+        <article id="contentCard" class="content-card"></article>
+
+        <div class="action-row">
+          <button id="prevBtn" class="ghost-btn">Indietro</button>
+          <button id="nextBtn" class="primary-btn">Avanti</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-layout">
+        <div class="score-card">
+          <p class="eyebrow">Esito valutazione</p>
+          <h2 id="resultHeading"></h2>
+
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">0</span>
+            <small>/100</small>
+          </div>
+
+          <p id="scoreLabel" class="score-label"></p>
+
+          <div class="result-actions">
+            <button id="copyBtn" class="primary-btn">Copia risultato</button>
+            <button id="newCaseBtn" class="ghost-btn">Nuovo caso</button>
+            <button id="restartBtn" class="ghost-btn">Rigioca caso</button>
+          </div>
+        </div>
+
+        <div class="analysis-card">
+          <h3>Motivazione della Corte</h3>
+          <p id="officialReasoning"></p>
+
+          <h3>La tua decisione</h3>
+          <div id="playerSummary"></div>
+
+          <h3>Analisi</h3>
+          <ul id="feedbackList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gioco dimostrativo. I casi sono simulati e semplificati a scopo ludico/educativo.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
